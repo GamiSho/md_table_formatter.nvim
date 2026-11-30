@@ -61,10 +61,6 @@ dimensions leave the buffer unchanged with a warning.
 or separator it inserts the first body row. The cursor moves into its first
 cell.
 
-`:TableDeleteRow` deletes the current body row; the header and separator cannot
-be deleted. The cursor moves to the next body row, the previous body row if
-there is no next row, or the header if no body rows remain.
-
 `:TableResetRow` clears every cell in the current body or header row without
 deleting the row. The separator cannot be reset; attempting to do so leaves the
 table unchanged with a warning. The cursor stays on the same row and column.
@@ -73,7 +69,6 @@ The corresponding Lua APIs are:
 
 ```lua
 require("table-formatter").add_row()
-require("table-formatter").delete_row()
 require("table-formatter").reset_row()
 ```
 
@@ -84,9 +79,6 @@ No default mappings are installed; optional mappings include:
 ```lua
 vim.keymap.set("n", "<leader>tr", "<cmd>TableAddRow<CR>", {
   desc = "Add Markdown table row",
-})
-vim.keymap.set("n", "<leader>tdr", "<cmd>TableDeleteRow<CR>", {
-  desc = "Delete Markdown table row",
 })
 ```
 

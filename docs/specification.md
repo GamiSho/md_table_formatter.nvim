@@ -149,18 +149,7 @@ Expected semantics:
 
 Header/separator edge behavior must remain consistent with the existing implementation and tests.
 
-### 8.2 Delete row
-
-Current capability.
-
-Expected semantics:
-
-- Delete the intended logical body row according to the current repository behavior.
-- Do not allow an operation that would violate the required header/separator structure.
-- Reformat the remaining table afterward.
-- Preserve current documented error behavior for attempts to delete non-deletable structural rows.
-
-### 8.3 Add column
+### 8.2 Add column
 
 Current capability.
 
@@ -186,7 +175,7 @@ Recommended command/API names:
 require("table-formatter").add_column()
 ```
 
-### 8.4 Delete column
+### 8.3 Delete column
 
 Current capability.
 
@@ -210,7 +199,7 @@ Recommended command/API names:
 require("table-formatter").delete_column()
 ```
 
-### 8.5 Reset row contents
+### 8.4 Reset row contents
 
 Current capability.
 
@@ -240,7 +229,7 @@ Requirements:
 
 `TableResetRow` is distinct from deleting a line with Neovim's `dd`: it preserves the row and clears only its cell contents.
 
-### 8.6 Create blank table
+### 8.5 Create blank table
 
 New capability.
 
@@ -322,7 +311,6 @@ Examples of controlled failures:
 - no Markdown table at cursor;
 - invalid separator;
 - inconsistent column counts;
-- attempts to delete a protected structural row;
 - attempts to delete the sole remaining column.
 
 Use concise Neovim notifications, normally at warning level, while keeping the buffer unchanged.

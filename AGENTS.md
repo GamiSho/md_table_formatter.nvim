@@ -18,7 +18,6 @@ Implemented and expected to remain working:
 - Reject invalid tables without partial buffer modification.
 - Keep formatting idempotent.
 - Add a table row.
-- Delete a table row.
 - Reset a header or body row to empty cells; the separator row cannot be reset.
 - Add a table column.
 - Delete a table column.
@@ -47,7 +46,7 @@ Existing formatting entry points:
 - `:TableFormat`
 - `require("table-formatter").format()`
 
-Structural editing should follow the same architecture and expose commands and corresponding public Lua APIs. Row add/delete/reset and column add/delete are current capabilities. Row reset is available through `:TableResetRow` and `require("table-formatter").reset_row()`.
+Structural editing should follow the same architecture and expose commands and corresponding public Lua APIs. Row add/reset and column add/delete are current capabilities. Row reset is available through `:TableResetRow` and `require("table-formatter").reset_row()`.
 
 ## Column deletion behavior
 
