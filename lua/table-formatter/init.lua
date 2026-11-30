@@ -106,13 +106,6 @@ local function edit_row(operation)
       cells[i] = ""
     end
     table.insert(rows, row, cells)
-  elseif operation == "delete" then
-    if row <= 2 then
-      vim.notify("Cannot delete the header or separator row.", vim.log.levels.WARN)
-      return false
-    end
-    table.remove(rows, row)
-    row = #rows == 2 and 1 or math.min(row, #rows)
   else
     if row == 2 then
       vim.notify("Cannot reset the separator row.", vim.log.levels.WARN)
@@ -248,10 +241,6 @@ end
 
 function M.add_row()
   return edit_row("add")
-end
-
-function M.delete_row()
-  return edit_row("delete")
 end
 
 function M.reset_row()

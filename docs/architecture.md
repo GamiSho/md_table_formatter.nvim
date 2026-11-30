@@ -37,7 +37,7 @@ Neovim command / public Lua API
      +------+------+
      |             |
  formatter       editor
-     |        add/delete/reset row
+     |        add/reset row
      |        add/delete column
      |             |
      +------v------+
@@ -138,7 +138,6 @@ Recommended interface shape:
 
 ```lua
 editor.add_row(model, row_index)
-editor.delete_row(model, row_index)
 editor.reset_row(model, row_index)
 editor.add_column(model, column_index)
 editor.delete_column(model, column_index)
@@ -163,7 +162,7 @@ lua/table-formatter/editor.lua
 
 ## 4. Current row editing
 
-Row add/delete are already implemented capabilities and should be treated as the reference for integrating column editing.
+Row add/reset are already implemented capabilities and should be treated as the reference for integrating column editing.
 
 Before changing them:
 
@@ -270,7 +269,6 @@ Expected set after column editing is complete:
 ```text
 :TableFormat
 :TableAddRow
-:TableDeleteRow
 :TableResetRow
 :TableAddColumn
 :TableDeleteColumn
@@ -284,7 +282,6 @@ local table_formatter = require("table-formatter")
 
 table_formatter.format()
 table_formatter.add_row()
-table_formatter.delete_row()
 table_formatter.reset_row()
 table_formatter.add_column()
 table_formatter.delete_column()
